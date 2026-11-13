@@ -11,6 +11,7 @@
 >   * Merge Tiles - Opposite of split tiles, create full image from tiles created by create tiles
 >   * Morph labels - applies morphological operations to labels
 >   * Count labels - counts and lists the label IDs within the dataset
+>   * Size Histogram - displays instance pixel/voxel size distributions
 >   * Filter labels - removes small pixel/voxel area labels or labels touching the image boundaries
 >   * Export and import a model - export or import locally saved model files to use within empanada-napari
 > * Updated modules
