@@ -107,7 +107,7 @@ pytest             # run the tests
 
 
 
-![empanada](images/demo.gif)
+![empanada](https://github.com/volume-em/empanada-napari/raw/main/images/demo.gif)
 
 ## GPU Support
 
