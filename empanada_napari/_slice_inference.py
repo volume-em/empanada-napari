@@ -6,7 +6,7 @@ from skimage.draw import polygon
 
 from empanada.config_loaders import read_yaml
 from empanada_napari.inference import Engine2d
-from empanada_napari.utils import get_configs, abspath, enable_layer_rename_refresh, get_device
+from empanada_napari.utils import get_configs, abspath, enable_layer_rename_refresh, get_device, spatial_kwargs
 from empanada.array_utils import take
 
 from napari import Viewer
@@ -546,37 +546,42 @@ class SliceInferenceWidget:
             raise Exception(f'Batch mode supports 2d and 3d, got {image.ndim}d.')
     
     # ---------------- GUI result functions ----------------
+    def _spatial_kwargs(self, offset=None):
+        # place the segmentation with the image layer's whole transform;
+        # offset is in data pixels, as for a viewport or ROI crop
+        return spatial_kwargs(self.image_layer, offset)
+
     def _show_batch_stack(self, *args):
         stack = args[0]
-        self.viewer.add_labels(stack, name=self.image_layer.name + '_batch_segs')
+        self.viewer.add_labels(
+            stack, name=self.image_layer.name + '_batch_segs', **self._spatial_kwargs()
+        )
         self.pbar.hide()
 
     def _show_test_result(self, *args):
         seg, axis, plane, y, x = args[0]
+        y = y or 0
+        x = x or 0
 
         if axis is not None and plane is not None:
             if isinstance(axis, tuple) and isinstance(plane, tuple):
                 seg = np.expand_dims(seg, axis=axis)
-                translate = [0, 0, y, x]
-                translate[axis[0]] = plane[0]
-                translate[axis[1]] = plane[1]
+                offset = [0, 0, y, x]
+                offset[axis[0]] = plane[0]
+                offset[axis[1]] = plane[1]
             else:
                 seg = np.expand_dims(seg, axis=axis)
-
-                # oddly translate has to be a list and
-                # not an array or things break. WHY????
-                translate = self.image_layer.translate.tolist()
-                translate[axis] += plane
+                offset = [0, 0, 0]
+                offset[axis] = plane
                 yaxis, xaxis = [i for i in range(3) if i != axis]
-                if y is not None:
-                    translate[yaxis] += y
-                if x is not None:
-                    translate[xaxis] += x
+                offset[yaxis] = y
+                offset[xaxis] = x
         else:
-            translate = [y, x]
+            offset = [y, x]
 
-        self.viewer.add_labels(seg, name=f'empanada_seg_2d', visible=True, translate=tuple(translate))
-        self.viewer.layers[-1].scale = self.image_layer.scale
+        self.viewer.add_labels(
+            seg, name=f'empanada_seg_2d', visible=True, **self._spatial_kwargs(offset)
+        )
 
         self.pbar.hide()
 
