@@ -17,6 +17,9 @@ contributions:
   - id: empanada-napari.label_counter_widget
     title: Count Labels
     python_name: empanada_napari._label_counter_widget:label_counter_widget
+  - id: empanada-napari.size_histogram
+    title: Size Histogram
+    python_name: empanada_napari._size_histogram:SizeHistogramWidget
   - id: empanada-napari.merge_labels
     title: Create Merge Labels
     python_name: empanada_napari._merge_split_widget:merge_labels
@@ -89,6 +92,8 @@ contributions:
     display_name: Export Segmentations
   - command: empanada-napari.label_counter_widget
     display_name: Count Labels
+  - command: empanada-napari.size_histogram
+    display_name: Size Histogram
   - command: empanada-napari.merge_labels
     display_name: Merge Labels
   - command: empanada-napari.delete_labels
