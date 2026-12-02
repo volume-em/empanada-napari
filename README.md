@@ -12,6 +12,7 @@
 >   * Morph labels - applies morphological operations to labels
 >   * Count labels - counts and lists the label IDs within the dataset
 >   * Filter labels - removes small pixel/voxel area labels or labels touching the image boundaries
+>   * Smart Merge - merges falsely split labels that share a long border, then removes small labels
 >   * Export and import a model - export or import locally saved model files to use within empanada-napari
 > * Updated modules
 >   * 2D Inference - now allows ROI inference and filling holes in segmentation label maps
